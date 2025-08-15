@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> لوحة مراقبة الشبكة</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- الشريط الجانبي للتنقل -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>Maltrail  Alkaser</span>
+            </div>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item active">
+                <a href="#dashboard" data-section="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span data-translate="dashboard">لوحة المعلومات</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#events" data-section="events">
+                    <i class="fas fa-shield-halved"></i>
+                    <span data-translate="events">الأحداث</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#network" data-section="network">
+                    <i class="fas fa-network-wired"></i>
+                    <span data-translate="network">تفاصيل الشبكة</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#reports" data-section="reports">
+                    <i class="fas fa-chart-pie"></i>
+                    <span data-translate="reports">التقارير</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#settings" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span data-translate="settings">الإعدادات</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- المحتوى الرئيسي -->
+<main class="main-content">
+    <header class="main-header">
+            <h1 id="page-title">لوحة المعلومات</h1>
+            <div class="header-controls">
+                <div class="monitoring-controls">
+                    <button id="start-monitoring" class="btn primary">
+                        <i class="fas fa-play"></i>
+                        بدء المراقبة
+                    </button>
+                    <button id="stop-monitoring" class="btn secondary" style="display: none;">
+                        <i class="fas fa-stop"></i>
+                        إيقاف المراقبة
+                    </button>
+                    <button id="clear-logs" class="btn danger">
+                        <i class="fas fa-trash"></i>
+                        مسح السجلات
+                    </button>
+                </div>
+                <div class="status-indicator" id="system-status">
+                    <span class="status-light red"></span>
+                    <span>غير متصل</span>
+                </div>
+                <button class="refresh-btn" id="refresh-data">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+    </header>
+
+        <!-- قسم لوحة المعلومات -->
+    <section id="dashboard" class="content-section active">
+            <div class="dashboard-grid">
+                <!-- بطاقة إجمالي الأحداث -->
+                <div class="card stat-card">
+                    <div class="card-header">
+                        <h3>إجمالي الأحداث</h3>
+                        <i class="fas fa-list"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="stat-number" id="total-events">0</div>
+                        <div class="stat-change positive">+12% من الأمس</div>
+                    </div>
+                </div>
+
+                <!-- بطاقة الأحداث الحرجة -->
+                <div class="card stat-card critical">
+                    <div class="card-header">
+                        <h3>أحداث حرجة</h3>
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="stat-number" id="critical-events">0</div>
+                        <div class="stat-change negative">+5% من الأمس</div>
+                    </div>
+                </div>
+
+                <!-- بطاقة أهم مصدر IP -->
+                <div class="card stat-card">
+                    <div class="card-header">
+                        <h3>أكثر المصادر نشاطاً</h3>
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="stat-ip" id="top-source-ip">192.168.1.100</div>
+                        <div class="stat-count">245 حدث</div>
+                    </div>
+                </div>
+
+                <!-- بطاقة حالة النظام -->
+                <div class="card stat-card">
+                    <div class="card-header">
+                        <h3>حالة النظام</h3>
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="system-health">
+                            <div class="health-item">
+                                <span>المعالج</span>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 45%"></div>
+                                </div>
+                                <span>45%</span>
+                            </div>
+                            <div class="health-item">
+                                <span>الذاكرة</span>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 67%"></div>
+                                </div>
+                                <span>67%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- رسم بياني للأحداث عبر الوقت -->
+                <div class="card chart-card large">
+                    <div class="card-header">
+                        <h3>الأحداث عبر الوقت</h3>
+                        <div class="chart-controls">
+                            <select id="time-range">
+                                <option value="24h">آخر 24 ساعة</option>
+                                <option value="7d">آخر 7 أيام</option>
+                                <option value="30d">آخر 30 يوم</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="events-chart" width="400" height="200"></canvas>
+                    </div>
+                </div>
+
+                <!-- خريطة الأحداث -->
+                <div class="card chart-card large">
+                    <div class="card-header">
+                        <h3>خريطة التهديدات</h3>
+                    </div>
+                    <div class="card-body">
+                        <div id="threat-map" class="map-container">
+                            <!-- سيتم إدراج الخريطة هنا بواسطة JavaScript -->
+                            <div class="map-placeholder">
+                                <i class="fas fa-map-marked-alt"></i>
+                                <p>جاري تحميل الخريطة...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+        <!-- قسم الأحداث -->
+    <section id="events" class="content-section">
+            <div class="events-controls">
+                <div class="search-filter">
+                    <input type="text" id="search-input" placeholder="ابحث في الأحداث...">
+                    <button class="filter-btn" id="advanced-filter">
+                        <i class="fas fa-filter"></i>
+                        فلترة متقدمة
+                    </button>
+                </div>
+                <div class="time-filter">
+                    <select id="severity-filter">
+                        <option value="">جميع المستويات</option>
+                        <option value="critical">حرج</option>
+                        <option value="high">عالي</option>
+                        <option value="medium">متوسط</option>
+                        <option value="low">منخفض</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="events-table-container">
+                <table class="events-table">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-sort="timestamp">
+                                الوقت <i class="fas fa-sort"></i>
+                            </th>
+                            <th class="sortable" data-sort="src_ip">
+                                المصدر (IP) <i class="fas fa-sort"></i>
+                            </th>
+                            <th class="sortable" data-sort="dst_ip">
+                                الوجهة (IP) <i class="fas fa-sort"></i>
+                            </th>
+                            <th class="sortable" data-sort="protocol">
+                                البروتوكول <i class="fas fa-sort"></i>
+                            </th>
+                            <th class="sortable" data-sort="severity">
+                                المستوى <i class="fas fa-sort"></i>
+                            </th>
+                            <th>معلومات التهديد</th>
+                            <th>الإجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="events-table-body">
+                        <!-- سيتم إدراج الصفوف هنا بواسطة JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination" id="events-pagination">
+                <!-- سيتم إدراج أزرار الترقيم هنا بواسطة JavaScript -->
+            </div>
+        </section>
+
+        <!-- قسم التقارير -->
+    <section id="reports" class="content-section">
+            <div class="reports-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>تقرير يومي</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>إنشاء تقرير شامل للأنشطة المشبوهة خلال اليوم</p>
+                        <button class="btn primary">إنشاء التقرير</button>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>تقرير أسبوعي</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>ملخص الأنشطة والاتجاهات خلال الأسبوع</p>
+                        <button class="btn primary">إنشاء التقرير</button>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <section id="network" class="content-section">
+            <div class="network-header">
+                <h2>تفاصيل الشبكة</h2>
+                <div class="network-controls">
+                    <button class="btn primary" id="refresh-network-btn">
+                        <i class="fas fa-sync-alt"></i>
+                        تحديث
+                    </button>
+                    <button class="btn secondary" id="export-network-btn">
+                        <i class="fas fa-download"></i>
+                        تصدير
+                    </button>
+                </div>
+            </div>
+
+            <!-- معلومات الشبكة الأساسية -->
+            <div class="network-overview">
+                <div class="card stat-card">
+                    <div class="card-header">
+                        <h3>معلومات الاتصال</h3>
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="network-info">
+                            <div class="network-item">
+                                <span>نوع الاتصال</span>
+                                <span id="network-connection-type">غير محدد</span>
+                            </div>
+                            <div class="network-item">
+                                <span>الواجهة النشطة</span>
+                                <span id="network-active-interface">غير محدد</span>
+                            </div>
+                            <div class="network-item">
+                                <span>عنوان IP المحلي</span>
+                                <span id="network-local-ip">غير محدد</span>
+                            </div>
+                            <div class="network-item">
+                                <span>قناع الشبكة</span>
+                                <span id="network-subnet-mask">غير محدد</span>
+                            </div>
+                            <div class="network-item">
+                                <span>البوابة الافتراضية</span>
+                                <span id="network-gateway">غير محدد</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card stat-card">
+                    <div class="card-header">
+                        <h3>إحصائيات الشبكة</h3>
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="card-body">
+                        <div class="network-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">الأجهزة المتصلة</span>
+                                <span class="stat-value" id="network-devices-count">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">الحزم المرسلة</span>
+                                <span class="stat-value" id="network-packets-sent">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">الحزم المستقبلة</span>
+                                <span class="stat-value" id="network-packets-received">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">البيانات المرسلة</span>
+                                <span class="stat-value" id="network-bytes-sent">0 MB</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">البيانات المستقبلة</span>
+                                <span class="stat-value" id="network-bytes-received">0 MB</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قائمة الأجهزة المتصلة -->
+            <div class="card large">
+                <div class="card-header">
+                    <h3>الأجهزة المتصلة</h3>
+                    <div class="card-controls">
+                        <input type="text" id="devices-search" placeholder="ابحث عن جهاز...">
+                        <select id="devices-filter">
+                            <option value="">جميع الأجهزة</option>
+                            <option value="active">نشطة</option>
+                            <option value="inactive">غير نشطة</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="devices-table-container">
+                        <table class="devices-table">
+                            <thead>
+                                <tr>
+                                    <th>الحالة</th>
+                                    <th>عنوان IP</th>
+                                    <th>عنوان MAC</th>
+                                    <th>اسم الجهاز</th>
+                                    <th>نوع الجهاز</th>
+                                    <th>آخر نشاط</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="devices-table-body">
+                                <!-- سيتم إدراج الصفوف هنا بواسطة JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- تفاصيل الواجهات الشبكية -->
+            <div class="card large">
+                <div class="card-header">
+                    <h3>الواجهات الشبكية</h3>
+                </div>
+                <div class="card-body">
+                    <div class="interfaces-grid" id="network-interfaces-grid">
+                        <!-- سيتم إدراج الواجهات هنا بواسطة JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- مراقبة حركة الشبكة -->
+            <div class="card large">
+                <div class="card-header">
+                    <h3>مراقبة حركة الشبكة</h3>
+                    <div class="card-controls">
+                        <select id="traffic-timeframe">
+                            <option value="1h">آخر ساعة</option>
+                            <option value="6h">آخر 6 ساعات</option>
+                            <option value="24h">آخر 24 ساعة</option>
+                            <option value="7d">آخر أسبوع</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="traffic-chart-container">
+                        <canvas id="network-traffic-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+    </section>
+        <!-- قسم الإعدادات -->
+    <section id="settings" class="content-section">
+            <div class="settings-grid">
+                <!-- إعدادات اللغة والمظهر -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 data-translate="language">اللغة</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="setting-item">
+                            <label data-translate="language">اللغة</label>
+                            <select id="language-selector" class="form-select">
+                                <option value="ar">العربية</option>
+                                <option value="en">English</option>
+                                <option value="fr">Français</option>
+                            </select>
+                        </div>
+                        <div class="setting-item">
+                            <label data-translate="toggle-mode">الوضع الليلي</label>
+                            <button id="toggle-dark-mode" class="btn secondary">
+                                <i class="fas fa-moon"></i>
+                                <span data-translate="toggle-mode">تبديل الوضع</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- إعدادات التنبيهات -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 data-translate="alert-settings">إعدادات التنبيهات</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="setting-item">
+                            <label for="sender-email">بريد المرسل</label>
+                            <input type="email" id="sender-email" placeholder="ادخل بريد المرسل هنا">
+                        </div>
+                        <div class="setting-item">
+                            <label for="sender-password">كلمة مرور المرسل</label>
+                            <input type="password" id="sender-password" placeholder="ادخل كلمة المرور هنا">
+                        </div>
+                        <div class="setting-item">
+                            <label for="email-alerts-checkbox" data-translate="email-alerts">تنبيهات البريد الإلكتروني</label>
+                            <input type="checkbox" id="email-alerts-checkbox" checked>
+                        </div>
+                        <div class="setting-item">
+                            <label for="recipient-email">بريد المستلم للتنبيهات</label>
+                            <input type="email" id="recipient-email" placeholder="ادخل البريد الإلكتروني هنا">
+                        </div>
+                        <div class="setting-item">
+                            <label data-translate="critical-alerts">تنبيهات الأحداث الحرجة</label>
+                            <input type="checkbox" checked>
+                        </div>
+                        <button id="save-settings-btn" class="btn primary" data-translate="save-settings">حفظ الإعدادات</button>
+                    </div>
+                </div>
+                
+                <!-- إعدادات عرض السجلات -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>إعدادات عرض السجلات</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="setting-item">
+                            <label>عدد السجلات المشبوهة</label>
+                            <div class="stat-display clickable" id="suspicious-count-display">
+                                <span class="stat-number" id="suspicious-count">0</span>
+                                <span class="stat-label">سجل مشبوه</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="setting-item">
+                            <label>عدد السجلات السليمة</label>
+                            <div class="stat-display clickable" id="clean-count-display">
+                                <span class="stat-number" id="clean-count">0</span>
+                                <span class="stat-label">سجل سليم</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+</main>
+
+    <!-- نافذة منبثقة لتفاصيل الحدث -->
+    <div id="event-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تفاصيل الحدث</h3>
+                <button class="close-btn" id="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="event-details">
+                <!-- سيتم إدراج تفاصيل الحدث هنا -->
+            </div>
+        </div>
+    </div>
+
+    <!-- تحميل ملفات JavaScript -->
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="translations.js"></script>
+    <script src="theme-manager.js"></script>
+    <script src="records-manager.js"></script>
+    <script src="statistics-manager.js"></script>
+    <script src="enhanced-main.js"></script>
+    <script src="packet-api.js"></script>
+    <script src="monitoring-controls.js"></script>
+    <script src="settings.js"></script>
+    <script src="chart-manager.js"></script>
+    <script src="api.js"></script>
+    <script src="ui.js"></script>
+    <script src="translations.js"></script>
+    <script src="theme-manager.js"></script>
+    <script src="records-manager.js"></script>
+    <script src="statistics-manager.js"></script>
+    <script src="enhanced-main.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
